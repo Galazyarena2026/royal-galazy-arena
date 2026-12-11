@@ -5,7 +5,684 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Royal Galazy Arena | Hotel, Restaurant &amp; Event Hall</title>
   <style>
+    :root {<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Galazy Arena | Hotel, Restaurant &amp; Event Hall</title>
+  <style>
     :root {
+      --bg: #0e0f13;
+      --surface: #171921;
+      --surface-2: #20232e;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --text: #f5f5f7;
+      --muted: #b0b3c2;
+      --border: rgba(255, 255, 255, 0.09);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(14, 15, 19, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.15rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-block;
+      padding: 0.68rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-gold:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 4rem 1.25rem 3rem;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 1.8rem;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 0.9rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    section {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem;
+    }
+    .section-head { margin-bottom: 1.75rem; }
+    .section-head h2 {
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      margin-bottom: 0.35rem;
+    }
+    .section-head p { color: var(--muted); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      background: var(--surface-2);
+    }
+
+    .card-body {
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      flex: 1;
+    }
+
+    .price-tag {
+      display: inline-block;
+      margin-top: 0.35rem;
+      margin-bottom: 0.5rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .card h3 { color: var(--text); font-size: 1.18rem; }
+    .card p { color: var(--muted); font-size: 0.93rem; }
+
+    .features {
+      list-style: none;
+      margin-top: 0.65rem;
+      font-size: 0.88rem;
+    }
+    .features li { padding: 0.2rem 0; color: var(--muted); }
+    .features li::before { content: "✓ "; color: var(--gold); font-weight: 700; }
+
+    .card-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .booking-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.85rem;
+    }
+
+    .estimate-bar {
+      margin-top: 1rem;
+      padding: 1rem 1.15rem;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .estimate-total {
+      color: var(--gold);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.75rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.93rem;
+    }
+    textarea {
+      grid-column: 1 / -1;
+      min-height: 85px;
+      resize: vertical;
+    }
+    .full-row { grid-column: 1 / -1; }
+
+    #status-msg {
+      margin-top: 1rem;
+      color: var(--gold);
+      font-weight: 500;
+      min-height: 1.4em;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: 780px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      text-align: center;
+    }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 70vh;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+    .lightbox-caption {
+      margin: 0.75rem 0;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a href="#" class="brand">
+        <svg class="brand-logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" stroke="#d4af37" stroke-width="2" fill="#171921" />
+          <path d="M12 20L18 14L24 19L30 14L36 20L33 32H15L12 20Z" stroke="#d4af37" stroke-width="2" fill="rgba(212,175,55,0.15)" />
+          <circle cx="24" cy="25" r="2.5" fill="#d4af37" />
+        </svg>
+        <span>ROYAL GALAZY ARENA</span>
+      </a>
+      <div class="nav-links">
+        <a href="#lodging">Hotel &amp; Lodging</a>
+        <a href="#dining">Restaurant &amp; Bar</a>
+        <a href="#events">Hall &amp; Events</a>
+        <a href="#book">Online Booking</a>
+      </div>
+      <a href="#book" class="btn btn-gold">Book Now</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">Hospitality · Dining · Celebrations</span>
+      <h1>Comfort, Flavor, and Grand Gatherings at Royal Galazy Arena</h1>
+      <p>
+        Browse transparent room rates, view spaces up close, and estimate or reserve your stay,
+        dining table, or event hall in one place.
+      </p>
+      <div class="hero-actions">
+        <a href="#lodging" class="btn btn-gold">View Rooms &amp; Prices</a>
+        <a href="#book" class="btn btn-outline">Start Online Booking</a>
+      </div>
+    </section>
+
+    <section id="lodging">
+      <div class="section-head">
+        <h2>Hotel &amp; Lodging (Nightly Rates)</h2>
+        <p>Click any photo to inspect it larger, or click "Book Room" to pre-fill your rate in the booking calculator.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <img
+            class="card-img"
+            src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80"
+            alt="Standard Room interior with queen bed and warm lighting"
+            onclick="openLightbox(this.src, 'Standard Room — $65 / night')"
+          />
+          <div class="card-body">
+            <div>
+              <h3>Standard Room</h3>
+              <span class="price-tag">$65 / night</span>
+              <p>Cozy, practical room ideal for solo travelers, couples, and quick overnight stays.</p>
+              <ul class="features">
+                <li>Queen bedding &amp; crisp linens</li>
+                <li>Complimentary Wi-Fi &amp; desk</li>
+                <li>24-hour front desk support</li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-gold" onclick="selectRoom('Standard Room', 65)">Book Room</button>
+              <button type="button" class="btn btn-outline" onclick="openLightbox('https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80', 'Standard Room — $65 / night')">View Photo</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            class="card-img"
+            src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80"
+            alt="Deluxe Suite with lounge area and upscale finish"
+            onclick="openLightbox(this.src, 'Deluxe Suite — $110 / night')"
+          />
+          <div class="card-body">
+            <div>
+              <h3>Deluxe Suite</h3>
+              <span class="price-tag">$110 / night</span>
+              <p>Extra living space, lounge seating, and added comfort for extended stays.</p>
+              <ul class="features">
+                <li>Separate lounge seating area</li>
+                <li>Complimentary breakfast option</li>
+                <li>Priority check-in &amp; room service</li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-gold" onclick="selectRoom('Deluxe Suite', 110)">Book Room</button>
+              <button type="button" class="btn btn-outline" onclick="openLightbox('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80', 'Deluxe Suite — $110 / night')">View Photo</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            class="card-img"
+            src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=80"
+            alt="Executive Suite bedroom with plush bedding and seating"
+            onclick="openLightbox(this.src, 'Executive Suite — $165 / night')"
+          />
+          <div class="card-body">
+            <div>
+              <h3>Executive Suite</h3>
+              <span class="price-tag">$165 / night</span>
+              <p>Our flagship suite with generous room to relax, host small meetings, or celebrate.</p>
+              <ul class="features">
+                <li>Spacious suite + work &amp; lounge zone</li>
+                <li>Breakfast &amp; lounge perks included</li>
+                <li>Direct access to dining &amp; halls</li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-gold" onclick="selectRoom('Executive Suite', 165)">Book Room</button>
+              <button type="button" class="btn btn-outline" onclick="openLightbox('https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=80', 'Executive Suite — $165 / night')">View Photo</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="dining">
+      <div class="section-head">
+        <h2>Restaurant &amp; Bar</h2>
+        <p>Fresh meals, signature drinks, and event catering prepared on-site.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <img
+            class="card-img"
+            src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80"
+            alt="Restaurant dining tables set for guests"
+            onclick="openLightbox(this.src, 'All-Day Restaurant')"
+          />
+          <div class="card-body">
+            <div>
+              <h3>All-Day Restaurant</h3>
+              <span class="price-tag">À la carte &amp; Group Platters</span>
+              <p>Hearty breakfasts, generous mains, and chef specials made fresh to order.</p>
+            </div>
+            <a href="#book" class="btn btn-outline">Reserve Table</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            class="card-img"
+            src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=900&q=80"
+            alt="Evening bar lounge with drinks and ambient lighting"
+            onclick="openLightbox(this.src, 'Lounge & Bar')"
+          />
+          <div class="card-body">
+            <div>
+              <h3>Lounge &amp; Bar</h3>
+              <span class="price-tag">Drinks &amp; Bar Bites</span>
+              <p>Cocktails, mocktails, wines, cold beers, and small plates in a relaxed setting.</p>
+            </div>
+            <a href="#book" class="btn btn-outline">Book Lounge</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            class="card-img"
+            src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=900&q=80"
+            alt="Buffet and catering setup for events"
+            onclick="openLightbox(this.src, 'Event Catering')"
+          />
+          <div class="card-body">
+            <div>
+              <h3>Event Catering</h3>
+              <span class="price-tag">Custom Packages</span>
+              <p>Buffet and plated meal options tailored to your hall booking and guest count.</p>
+            </div>
+            <a href="#book" class="btn btn-outline">Request Menu</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="events">
+      <div class="section-head">
+        <h2>Hall &amp; Event Services</h2>
+        <p>Flexible indoor spaces for weddings, conferences, birthdays, and private celebrations.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <img
+            class="card-img"
+            src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80"
+            alt="Decorated event hall arranged for celebration"
+            onclick="openLightbox(this.src, 'Grand Celebration Hall')"
+          />
+          <div class="card-body">
+            <div>
+              <h3>Weddings &amp; Receptions</h3>
+              <span class="price-tag">Custom Event Quote</span>
+              <p>Banquet seating layouts, dining/bar options, and dedicated coordination support.</p>
+            </div>
+            <a href="#book" class="btn btn-outline">Plan Event</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            class="card-img"
+            src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=80"
+            alt="Conference seating setup for seminars and meetings"
+            onclick="openLightbox(this.src, 'Conference & Seminar Setup')"
+          />
+          <div class="card-body">
+            <div>
+              <h3>Conferences &amp; Seminars</h3>
+              <span class="price-tag">Half-Day &amp; Full-Day</span>
+              <p>Theater, classroom, or boardroom arrangements with refreshment &amp; stay options.</p>
+            </div>
+            <a href="#book" class="btn btn-outline">Book Hall</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            class="card-img"
+            src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=80"
+            alt="Evening gathering and reception lighting"
+            onclick="openLightbox(this.src, 'Private Parties & Milestones')"
+          />
+          <div class="card-body">
+            <div>
+              <h3>Private Parties &amp; Milestones</h3>
+              <span class="price-tag">Flexible Packages</span>
+              <p>Birthdays, anniversaries, dinners, and community events tailored to your needs.</p>
+            </div>
+            <a href="#book" class="btn btn-outline">Get Quote</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="book">
+      <div class="booking-box">
+        <div class="section-head" style="margin-bottom: 0.5rem;">
+          <h2>Online Booking &amp; Rate Estimator</h2>
+          <p>Select a room tier and number of nights to calculate an estimated room subtotal before submitting.</p>
+        </div>
+
+        <div class="estimate-bar">
+          <div>
+            <strong id="estimate-label">Standard Room ($65/night) × 1 room × 1 night</strong>
+            <div style="color: var(--muted); font-size: 0.85rem;">
+              Adjust currency symbol or sample rates in code as needed for your venue.
+            </div>
+          </div>
+          <div class="estimate-total" id="estimate-total">$65</div>
+        </div>
+
+        <form id="booking-form">
+          <div>
+            <label for="room-select">Room / Service Option</label>
+            <select id="room-select" name="room" onchange="updateEstimate()">
+              <option value="65" data-name="Standard Room">Standard Room — $65 / night</option>
+              <option value="110" data-name="Deluxe Suite">Deluxe Suite — $110 / night</option>
+              <option value="165" data-name="Executive Suite">Executive Suite — $165 / night</option>
+              <option value="0" data-name="Restaurant & Bar Reservation">Restaurant &amp; Bar (Custom / Pay on-site)</option>
+              <option value="0" data-name="Hall & Event Booking">Hall &amp; Event Services (Custom Quote)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="rooms-count">Number of Rooms / Tables</label>
+            <input id="rooms-count" type="number" name="rooms" min="1" value="1" oninput="updateEstimate()" />
+          </div>
+
+          <div>
+            <label for="nights-count">Nights / Duration</label>
+            <input id="nights-count" type="number" name="nights" min="1" value="1" oninput="updateEstimate()" />
+          </div>
+
+          <div>
+            <label for="checkin-date">Check-in / Event Date</label>
+            <input id="checkin-date" type="date" name="date" required />
+          </div>
+
+          <div>
+            <label for="guest-name">Full Name</label>
+            <input id="guest-name" type="text" name="name" placeholder="Your Full Name" required />
+          </div>
+
+          <div>
+            <label for="guest-phone">Phone or WhatsApp</label>
+            <input id="guest-phone" type="tel" name="phone" placeholder="Phone or WhatsApp Number" required />
+          </div>
+
+          <textarea name="notes" placeholder="Add dining preferences, hall occasion, arrival time, or special requests..."></textarea>
+
+          <div class="full-row">
+            <button type="submit" class="btn btn-gold">Confirm Booking Request</button>
+          </div>
+        </form>
+        <p id="status-msg" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+      <button type="button" class="btn btn-outline" onclick="closeLightbox()">Close Preview</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Royal Galazy Arena. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function updateEstimate() {
+      const select = document.getElementById("room-select");
+      const rate = Number(select.value) || 0;
+      const name = select.options[select.selectedIndex].dataset.name;
+      const rooms = Math.max(1, Number(document.getElementById("rooms-count").value) || 1);
+      const nights = Math.max(1, Number(document.getElementById("nights-count").value) || 1);
+      const total = rate * rooms * nights;
+
+      document.getElementById("estimate-label").textContent =
+        rate > 0
+          ? `${name} ($${rate}/night) × ${rooms} room(s) × ${nights} night(s)`
+          : `${name} — quote/bill settled directly with venue`;
+
+      document.getElementById("estimate-total").textContent =
+        rate > 0 ? `$${total.toLocaleString()}` : "Custom Quote";
+    }
+
+    function selectRoom(roomName, rate) {
+      const select = document.getElementById("room-select");
+      for (const opt of select.options) {
+        if (opt.dataset.name === roomName) {
+          select.value = String(rate);
+          break;
+        }
+      }
+      updateEstimate();
+      document.getElementById("book").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox-img").alt = caption;
+      document.getElementById("lightbox-caption").textContent = caption;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    document.getElementById("booking-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("guest-name").value.trim();
+      const date = document.getElementById("checkin-date").value;
+      const estimateText = document.getElementById("estimate-total").textContent;
+      const labelText = document.getElementById("estimate-label").textContent;
+
+      document.getElementById("status-msg").textContent =
+        `Booking summary prepared for ${name} on ${date}: ${labelText} — Estimated Total: ${estimateText}. ` +
+        `Connect a free form service (like Formspree) or WhatsApp link to receive live bookings.`;
+    });
+
+    updateEstimate();
+  </script>
+</body>
+</html>
       --bg: #0e0f13;
       --surface: #171921;
       --surface-2: #20232e;
